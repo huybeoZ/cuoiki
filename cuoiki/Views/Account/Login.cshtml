@@ -1,0 +1,46 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-lg border-0 rounded-4 p-4">
+            <div class="text-center mb-4">
+                <div class="bg-warning bg-opacity-25 text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                    <i class="fa-solid fa-mug-saucer fa-2x" style="color: #6f4e37;"></i>
+                </div>
+                <h3 class="fw-bold" style="color: #6f4e37;">Chào mừng trở lại!</h3>
+                <p class="text-muted small">Đăng nhập để đặt những ly trà sữa thơm ngon</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2 text-center small">@ViewBag.Error</div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tên đăng nhập</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
+                        <input type="text" name="username" class="form-control" placeholder="Nhập username..." required />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Mật khẩu</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-muted"></i></span>
+                        <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." required />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-brown w-100 py-2 fs-6">
+                    Đăng nhập ngay <i class="fa-solid fa-arrow-right ms-1"></i>
+                </button>
+            }
+            <div class="text-center mt-3">
+                <span class="badge bg-light text-secondary border">Tài khoản mẫu: admin / 123</span>
+            </div>
+        </div>
+    </div>
+</div>

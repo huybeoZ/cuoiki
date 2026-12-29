@@ -1,0 +1,43 @@
+﻿@model IEnumerable<cuoiki.Models.SanPham>
+@{
+    ViewBag.Title = "Danh sách Trà Sữa";
+}
+
+<!-- Banner đầu trang -->
+<div class="p-4 p-md-5 mb-4 rounded-4 text-white shadow-sm d-flex flex-column flex-md-row justify-content-between align-items-center"
+     style="background: linear-gradient(120deg, #5c3d28, #b07d56);">
+    <div>
+        <h1 class="fw-bold mb-2">Thế Giới Trà Sữa Đậm Vị</h1>
+        <p class="mb-0 opacity-75">Chọn ngay hương vị yêu thích của bạn – Giao nhanh tận tay, mát lạnh sảng khoái!</p>
+    </div>
+    <div class="mt-3 mt-md-0">
+        <a href="@Url.Action("Cart", "Product")" class="btn btn-warning btn-lg fw-bold rounded-pill px-4 shadow">
+            <i class="fa-solid fa-cart-shopping me-2"></i>Xem Giỏ Hàng
+        </a>
+    </div>
+</div>
+
+<!-- Lưới sản phẩm -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 card-product shadow-sm">
+                <img src="@(string.IsNullOrEmpty(item.HinhAnh) ? "https://images.unsplash.com/photo-1558857563-b371033873b8?w=600" : item.HinhAnh)"
+                     class="product-img" alt="@item.TenSP" />
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold text-dark mb-2">@item.TenSP</h5>
+                    <p class="price-tag mb-3">@item.GiaTien.ToString("N0") đ</p>
+                    <div class="mt-auto d-grid gap-2">
+                        <a href="@Url.Action("Details", "Product", new { id = item.MaSP })" class="btn btn-outline-secondary btn-sm rounded-3">
+                            <i class="fa-solid fa-circle-info me-1"></i> Chi tiết sản phẩm
+                        </a>
+                        <a href="@Url.Action("AddToCart", "Product", new { id = item.MaSP })" class="btn btn-brown btn-sm">
+                            <i class="fa-solid fa-cart-plus me-1"></i> Thêm vào giỏ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

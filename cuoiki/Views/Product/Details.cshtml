@@ -1,0 +1,36 @@
+﻿@model cuoiki.Models.SanPham
+@{
+    ViewBag.Title = Model.TenSP;
+}
+
+<div class="mb-3">
+    <a href="@Url.Action("Index", "Product")" class="text-decoration-none text-secondary fw-semibold">
+        <i class="fa-solid fa-arrow-left me-1"></i> Quay lại thực đơn
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="row g-0">
+        <div class="col-md-5">
+            <img src="@(string.IsNullOrEmpty(Model.HinhAnh) ? "https://images.unsplash.com/photo-1558857563-b371033873b8?w=600" : Model.HinhAnh)"
+                 class="img-fluid h-100 w-100" style="object-fit: cover; min-height: 360px;" alt="@Model.TenSP" />
+        </div>
+        <div class="col-md-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+            <span class="badge bg-warning text-dark mb-2 align-self-start px-3 py-2 rounded-pill">Best Seller</span>
+            <h2 class="fw-bold text-dark mb-2">@Model.TenSP</h2>
+            <h3 class="price-tag fs-2 mb-4">@Model.GiaTien.ToString("N0") VNĐ</h3>
+
+            <h6 class="fw-bold text-uppercase text-muted small">Mô tả chi tiết sản phẩm:</h6>
+            <p class="text-secondary fs-6 lh-base mb-4">@Model.MoTa</p>
+
+            <div class="d-flex flex-wrap gap-3 mt-2">
+                <a href="@Url.Action("AddToCart", "Product", new { id = Model.MaSP })" class="btn btn-brown btn-lg px-4">
+                    <i class="fa-solid fa-cart-plus me-2"></i>Cho vào giỏ hàng
+                </a>
+                <a href="@Url.Action("Cart", "Product")" class="btn btn-warning btn-lg px-4 fw-bold">
+                    <i class="fa-solid fa-bag-shopping me-2"></i>Xem giỏ hàng
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

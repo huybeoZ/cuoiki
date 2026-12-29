@@ -1,0 +1,55 @@
+﻿@model cuoiki.Models.HoaDon
+@{
+    ViewBag.Title = "Hóa đơn thanh toán";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+            <div class="text-center border-bottom pb-4 mb-4">
+                <div class="text-success mb-2">
+                    <i class="fa-solid fa-circle-check fa-3x"></i>
+                </div>
+                <h3 class="fw-bold text-success">THANH TOÁN THÀNH CÔNG!</h3>
+                <p class="text-muted mb-1">Cảm ơn bạn đã đặt hàng tại <b>Trà Sữa NTU</b></p>
+                <span class="badge bg-light text-dark border px-3 py-2 mt-2">
+                    Mã Hóa Đơn: #@Model.MaHD | Ngày lập: @Model.NgayLap
+                </span>
+            </div>
+
+            <h6 class="fw-bold text-uppercase text-muted mb-3">Danh sách sản phẩm đã thanh toán:</h6>
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-center">SL</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ct in Model.ChiTietHoaDons)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@ct.SanPham.TenSP</td>
+                            <td class="text-end">@ct.DonGia.ToString("N0") đ</td>
+                            <td class="text-center">@ct.SoLuong</td>
+                            <td class="text-end fw-semibold">@((ct.DonGia * ct.SoLuong).ToString("N0")) đ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mt-3 mb-4">
+                <span class="fw-bold fs-5">TỔNG TIỀN THANH TOÁN:</span>
+                <span class="fw-bold fs-4 text-danger">@Model.TongTien.ToString("N0") VNĐ</span>
+            </div>
+
+            <div class="text-center">
+                <a href="@Url.Action("Index", "Product")" class="btn btn-brown px-4 py-2">
+                    <i class="fa-solid fa-house me-2"></i>Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
